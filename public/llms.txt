@@ -1,0 +1,52 @@
+# 李立浩 (Li Lihao) — AI Product Manager
+
+> 让 AI 真正进入业务，做出被持续使用的产品 / Bringing AI to work, building products people keep.
+
+## Summary
+Li Lihao is an AI Product Manager focused on real user needs, production delivery, AIGC e-commerce content pipelines (ad videos, product photography, unboxing/UGC videos), enterprise RAG, and reliable Agent workflows.
+
+## Key Links
+- Home: /
+- Portfolio (12 E-commerce AIGC Works + Pipeline): /portfolio
+- Online Printable Resume: /resume
+- GitHub: https://github.com/xingxing-del
+- Email: lilihao154@gmail.com
+
+## Core Capabilities
+- **AIGC E-commerce Content Pipelines**: Structured workflows from SKU stills and selling points to ad videos, hero product shots, conversion posters, and unboxing/UGC clips (Higgsfield AI, Lovart, Kling AI, Jimeng AI, Xiaoyunque AI, PixVerse).
+- **AI Workflows & Agent Reliability**: Task decomposition with checkpoints, automated evaluation sets, least-privilege permissions, context snapshots, and observable human-in-the-loop execution.
+- **RAG & Evaluation**: Document chunking, hybrid retrieval, bad-case analysis, and aligning model iteration with user-facing metrics.
+- **Rapid Prototyping**: Field user research combined with hands-on Next.js / TypeScript / MCP / Skills prototyping.
+
+## Portfolio Highlights (/portfolio)
+### E-commerce Ad Videos (4)
+- 琥珀凝胶洁面动态广告 (Amber Resin Gel Cleanser Dynamic Ad, 9:16, 0:15)
+- 柚子海盐气泡水动感广告 (Grapefruit Sea-Salt Sparkling Water Ad, 9:16, 0:15)
+- 植萃绿茶精华微距商业短片 (Botanical Green Tea Serum Macro Film, 9:16, 0:10)
+- 美妆礼盒节日多屏信息流广告 (Holiday Beauty Multi-Screen Feed Ad, 4:3, 0:10)
+
+### Unboxing & UGC Videos (4)
+- 高定丝绒礼盒俯拍开箱 (Luxury Velvet Gift Box POV Unboxing, 3:4, 0:15)
+- 潮牌新品亚克力盒开箱试穿 (Streetwear Acrylic Case Unboxing & Virtual Try-On, 3:4, 0:14)
+- 零食礼盒沉浸式 ASMR 开箱 (Snack Box Immersive ASMR Unboxing, 9:16, 0:15)
+- 头戴无线耳机真人 UGC 口播种草 (Wireless Headphones Creator UGC Review, 9:16, 0:30)
+
+### Product Shots & Conversion Posters (4)
+- 酸樱桃香氛悬浮冰块主图 (Sour Cherry Fragrance Ice-Hover Hero Shot, 3:4)
+- 零糖气泡水夏日泳池场景图 (Zero-Sugar Sparkling Can Summer Poolside Shot, 2:3)
+- 雪松香薰蜡烛电商转化海报 (Cedar Scented Candle Conversion Poster, 3:4)
+- 节日限定白葡萄酒品牌主视觉 (Holiday Limited White Wine Brand KV, 4:5)
+
+## Open-Source E-commerce AI Customizations (GitHub Forks)
+- **E-commerce Product Background & Multi-Channel Shoot Workflow** (Apache-2.0, forked from yahoo/photo-background-generation): 6 e-commerce category lighting presets, multi-channel safe-zone QA (Taobao 1:1, Xiaohongshu 3:4, Douyin 9:16, Amazon 4:5), and dry-run/GPU CLI — https://github.com/xingxing-del/photo-background-generation
+- **CN & Cross-Border E-commerce Ad Generator & Compliance Auditor** (MIT, forked from IamRamgarhia/OpenAdKit-Open-Source-AI-Marketing-Tool): 3 CN/cross-border Brand Brain templates and automated PRC Advertising Law & platform compliance auditor — https://github.com/xingxing-del/OpenAdKit-Open-Source-AI-Marketing-Tool
+- **Chinese Pre-Sales Shopping Agent with Anti-Hallucination Evals** (MIT, forked from tomlin7/ecommerce-chatbot): 6-intent pre-sales router, budget parser, real-time price/stock grounding auditor, and offline 10-case eval benchmark — https://github.com/xingxing-del/ecommerce-chatbot
+
+## Product Principles
+- Users buy outcomes, not models.
+- Closed-loop, verifiable, compounding workflows.
+- Models bring intelligence; products ensure safety.
+
+## Contact
+- Email: lilihao154@gmail.com
+- GitHub: https://github.com/xingxing-del

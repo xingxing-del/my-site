@@ -3,8 +3,15 @@
   "buildCommand": "STATIC_EXPORT=1 vinext build",
   "outputDirectory": "dist/client",
   "routes": [
-    { "src": "/articles/([^/]+)\\.rsc", "dest": "/articles/$1.rsc" },
-    { "src": "/articles/([^/]+)", "dest": "/articles/$1.html" },
-    { "src": "/articles", "dest": "/articles.html" }
+    { "src": "/portfolio\\.rsc", "dest": "/portfolio.rsc" },
+    { "src": "/portfolio", "dest": "/portfolio.html" },
+    { "src": "/resume\\.rsc", "dest": "/resume.rsc" },
+    { "src": "/resume", "dest": "/resume.html" },
+    { "src": "/demos/photo-studio\\.rsc", "dest": "/demos/photo-studio.rsc" },
+    { "src": "/demos/photo-studio", "dest": "/demos/photo-studio.html" },
+    { "src": "/demos/ad-compliance\\.rsc", "dest": "/demos/ad-compliance.rsc" },
+    { "src": "/demos/ad-compliance", "dest": "/demos/ad-compliance.html" },
+    { "src": "/demos/shopping-agent\\.rsc", "dest": "/demos/shopping-agent.rsc" },
+    { "src": "/demos/shopping-agent", "dest": "/demos/shopping-agent.html" }
   ]
 }

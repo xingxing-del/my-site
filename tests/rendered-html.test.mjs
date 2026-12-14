@@ -22,65 +22,76 @@ async function render(path = "/") {
   );
 }
 
-test("homepage renders the personal site with an articles link", async () => {
+test("homepage renders the personal site without articles links", async () => {
   const response = await render("/");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
   assert.match(html, /李立浩/);
-  assert.match(html, /把 AI 能力/);
-  assert.match(html, /href="\/articles"/);
+  assert.match(html, /让 AI 真正进入业务/);
+  assert.match(html, /做出被持续使用的产品/);
+  assert.match(html, /href="\/portfolio"/);
+  assert.match(html, /href="\/resume"/);
+  assert.match(html, /href="https:\/\/github\.com\/xingxing-del"/);
+  assert.match(html, /核心能力/);
+  assert.match(html, /精选作品/);
+  assert.match(html, /电商 AI 项目/);
+  assert.match(html, /从商拍视觉到导购评测的电商 AI 实践/);
+  assert.match(html, /href="\/demos\/photo-studio"/);
+  assert.match(html, /href="\/demos\/ad-compliance"/);
+  assert.match(html, /href="\/demos\/shopping-agent"/);
+  assert.match(html, /href="https:\/\/github\.com\/xingxing-del\/photo-background-generation"/);
+  assert.match(html, /href="https:\/\/github\.com\/xingxing-del\/OpenAdKit-Open-Source-AI-Marketing-Tool"/);
+  assert.match(html, /href="https:\/\/github\.com\/xingxing-del\/ecommerce-chatbot"/);
+  assert.match(html, /yahoo\/photo-background-generation/);
+  assert.match(html, /三条产品原则/);
+  assert.doesNotMatch(html, /href="\/articles"/);
 });
 
-test("articles list renders all articles sorted by date desc and grouped by year", async () => {
+test("portfolio page renders e-commerce pipeline, categories and items", async () => {
+  const response = await render("/portfolio");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+
+  const html = await response.text();
+  assert.match(html, /作品集/);
+  assert.match(html, /电商 AIGC 内容生产链路/);
+  assert.match(html, /电商广告视频/);
+  assert.match(html, /商品图 \/ 海报/);
+  assert.match(html, /开箱 \/ 种草视频/);
+  assert.match(html, /琥珀凝胶洁面动态广告/);
+  assert.match(html, /高定丝绒礼盒俯拍开箱/);
+  assert.match(html, /酸樱桃香氛悬浮冰块主图/);
+});
+
+test("resume page renders structured printable profile without articles section", async () => {
+  const response = await render("/resume");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+
+  const html = await response.text();
+  assert.match(html, /个人简历/);
+  assert.match(html, /打印 \/ 导出 PDF/);
+  assert.match(html, /lilihao154@gmail\.com/);
+  assert.doesNotMatch(html, /href="\/articles/);
+});
+
+test("removed articles route returns 404", async () => {
   const response = await render("/articles");
-  assert.equal(response.status, 200);
-
-  const html = await response.text();
-
-  // 右侧“按年查看”导航
-  assert.match(html, /按年查看/);
-  assert.match(html, /year-2026/);
-  assert.match(html, /year-2025/);
-  assert.match(html, /year-2024/);
-
-  // 年份从新到旧
-  const idx2026 = html.indexOf('id="year-2026"');
-  const idx2025 = html.indexOf('id="year-2025"');
-  const idx2024 = html.indexOf('id="year-2024"');
-  assert.ok(
-    idx2026 >= 0 && idx2025 > idx2026 && idx2024 > idx2025,
-    "年份应按从新到旧分组",
-  );
-
-  // 同一年内按 date 从新到旧
-  const idxNewest = html.indexOf("AI 产品经理的田野笔记"); // 2026-08-01
-  const idxMiddle = html.indexOf("为什么 Agent 还不够"); // 2026-06-12
-  const idxOldest = html.indexOf("为什么很多 AI 产品只是把 AI 塞进旧流程"); // 2026-05-20
-  assert.ok(
-    idxNewest >= 0 && idxMiddle > idxNewest && idxOldest > idxMiddle,
-    "同年内文章应按 date 字段从新到旧排序",
-  );
-
-  // 2024/2025 新增文章已收录
-  assert.match(html, /href="\/articles\/ai-product-observation-start"/);
-  assert.match(html, /href="\/articles\/rag-not-a-silver-bullet"/);
-  assert.match(html, /href="\/articles\/2025-ai-product-review"/);
-});
-
-test("article detail page renders title, date and content", async () => {
-  const response = await render("/articles/why-agent-is-not-enough");
-  assert.equal(response.status, 200);
-
-  const html = await response.text();
-  assert.match(html, /为什么 Agent 还不够/);
-  assert.match(html, /2026-06-12/);
-  assert.match(html, /Agent 的能力不是瓶颈/);
-  assert.match(html, /返回文章列表/);
-});
-
-test("unknown article slug returns 404", async () => {
-  const response = await render("/articles/does-not-exist");
   assert.equal(response.status, 404);
+});
+
+test("interactive e-commerce AI demo pages render cleanly", async () => {
+  const routes = [
+    ["/demos/photo-studio", /电商商品图背景生成与商拍工作流/],
+    ["/demos/ad-compliance", /电商多渠道广告与合规审核工坊/],
+    ["/demos/shopping-agent", /中文电商售前导购 Agent 与评测/],
+  ];
+  for (const [path, pattern] of routes) {
+    const response = await render(path);
+    assert.equal(response.status, 200, `Expected 200 for ${path}`);
+    const html = await response.text();
+    assert.match(html, pattern);
+  }
 });
